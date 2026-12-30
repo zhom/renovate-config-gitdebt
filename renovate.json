@@ -3,7 +3,7 @@
   "extends": ["config:recommended", "github>zhom/renovate-config-gitdebt", "github>zhom/renovate-config-gitdebt:chart"],
   "includePaths": ["example/**"],
   "ignorePresets": [":ignoreModulesAndTests"],
-  "dependencyDashboard": false,
+  "dependencyDashboard": { "enabled": false },
   "packageRules": [
     { "matchUpdateTypes": ["patch", "minor"], "groupName": "minor updates" }
   ]
