@@ -1,0 +1,20 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Adds a gitdebt badge for the source repository of each dependency to the update table of a pull request",
+  "prBodyDefinitions": {
+    "Repository": "{{#if (containsString sourceUrl 'https://github.com/')}}[![{{{sourceRepo}}}](https://api.gitdebt.com/api/repos/{{{sourceRepo}}}/badge.svg?signal=active)](https://gitdebt.com/{{{sourceRepo}}}?ref=renovate){{/if}}"
+  },
+  "packageRules": [
+    {
+      "description": "The default columns, and the badge",
+      "matchPackageNames": ["*"],
+      "prBodyColumns": ["Package", "Type", "Update", "Change", "Pending", "Repository"]
+    },
+    {
+      "description": "The columns of mergeConfidence:age-confidence-badges, and the badge",
+      "matchDatasources": ["go", "maven", "npm", "nuget", "packagist", "pypi", "rubygems"],
+      "matchUpdateTypes": ["patch", "minor", "major"],
+      "prBodyColumns": ["Package", "Change", "Age", "Confidence", "Repository"]
+    }
+  ]
+}

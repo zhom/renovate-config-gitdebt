@@ -1,0 +1,12 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Adds the star history chart of the source repository to the pull request of a major update",
+  "packageRules": [
+    {
+      "matchUpdateTypes": ["major"],
+      "prBodyNotes": [
+        "{{#if (containsString sourceUrl 'https://github.com/')}}<details><summary>Star history of {{{sourceRepo}}}</summary>\n\n[![{{{sourceRepo}}} star history](https://api.gitdebt.com/api/repos/{{{sourceRepo}}}/chart.svg?ground=1)](https://gitdebt.com/{{{sourceRepo}}}?ref=renovate)\n\n</details>{{/if}}"
+      ]
+    }
+  ]
+}
